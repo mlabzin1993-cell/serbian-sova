@@ -1,0 +1,6 @@
+{"id":"primer-a2","title":"Пример: первые задания","level":"A2","tasks":[
+{"type":"choice","question":"Idem ___ školu.","options":["u","na","kod"],"answer":"u","explain":"Куда? u + аккузатив."},
+{"type":"input","question":"Marko kaže: «Juče sam ___ (biti) kod kuće».","answer":"bio","explain":"Прошедшее время, мужской род."},
+{"type":"order","question":"Соберите: «Я хочу выпить кофе».","answer":"Želim da popijem kafu"},
+{"type":"card","front":"račun","back":"счёт (в кафе)"}
+]}
