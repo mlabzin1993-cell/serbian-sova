@@ -37,6 +37,8 @@ function backup(){
   a.download='serbskaya-sova-kopiya.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
 function prog(parent,pct){const p=h('div',null,'prog',null,parent);h('i',null,'',null,p).style.width=pct+'%'}
+let tab='ALL';
+const lvl=s=>String(s.level||'').toUpperCase().replace(/\s/g,'').replace('А','A').replace(/[БВ]/,'B');
 function home(){
   $.textContent='';
   const top=h('div');
@@ -44,8 +46,19 @@ function home(){
   const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.multiple=true;inp.hidden=true;
   inp.onchange=()=>load(inp.files);label.append(inp);
   h('button','Сохранить копию','',backup,top);
-  const sets=Object.values(db.sets);
-  if(!sets.length)h('p','Заданий пока нет. Загрузите файл с заданиями или резервную копию.');
+  const all=Object.values(db.sets);
+  if(!all.length)h('p','Заданий пока нет. Загрузите файл с заданиями или резервную копию.');
+  const tabs=h('div',null,'tabs');
+  [['ALL','Все'],['A2','A2'],['B1','B1']].forEach(([v,name])=>{
+    const c=v==='ALL'?all.length:all.filter(s=>lvl(s)===v).length;
+    h('button',name+' ('+c+')',tab===v?'main':'',()=>{tab=v;home()},tabs);
+  });
+  const sets=tab==='ALL'?all:all.filter(s=>lvl(s)===tab);
+  if(all.length&&!sets.length)h('p','В этом разделе пока нет наборов.');
+  if(sets.length>1){
+    const tot=sets.reduce((a,s)=>a+s.tasks.length,0),dn=sets.reduce((a,s)=>a+s.tasks.filter(t=>(db.done[s.id]||{})[key(t)]).length,0);
+    h('small','Всего выполнено '+dn+' из '+tot);prog($,dn*100/tot);
+  }
   sets.forEach(s=>{
     const done=db.done[s.id]||{},n=s.tasks.filter(t=>done[key(t)]).length,left=s.tasks.filter(t=>!done[key(t)]);
     const sec=h('section'),title=h('h2',s.title,'',null,sec);
