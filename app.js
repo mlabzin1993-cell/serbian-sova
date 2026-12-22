@@ -85,6 +85,7 @@ function run(set,queue,i=0,score=0,wrong=[]){
   const t=queue[i];
   prog($,i*100/queue.length);
   h('small',(i+1)+' из '+queue.length);
+  if(str(t.image)){const im=h('img',null,'pic');im.alt='Рисунок к заданию';const v=t.image.trim();im.src=v.startsWith('<svg')?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v):v}
   h('p',qtext(t),'q');
   const box=h('div',null,'t');let bar=null,answered=false;
   function finish(good,given){
