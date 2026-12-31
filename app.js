@@ -42,10 +42,12 @@ const lvl=s=>String(s.level||'').toUpperCase().replace(/\s/g,'').replace('А','A
 function home(){
   $.textContent='';
   const top=h('div');
-  const label=h('label','Загрузить задания (.json)','file main',null,top);
+  const ico=(p,n,hg)=>{const im=h('img',null,'',null,p);im.src='ico-'+n+'-v1.png';im.alt='';im.style.cssText='height:'+hg+'px;width:auto';return im};
+  const row='display:inline-flex;align-items:center;gap:10px';
+  const label=h('label',null,'file main',null,top);label.style.cssText=row;ico(label,'upload',52);h('span','Загрузить задания (.json)','',null,label);
   const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.multiple=true;inp.hidden=true;
   inp.onchange=()=>load(inp.files);label.append(inp);
-  h('button','Сохранить копию','',backup,top);
+  const sv=h('button',null,'',backup,top);sv.style.cssText=row;ico(sv,'save',52);h('span','Сохранить копию','',null,sv);
   const all=Object.values(db.sets);
   if(!all.length)h('p','Заданий пока нет. Загрузите файл с заданиями или резервную копию.');
   const tabs=h('div',null,'tabs');
@@ -53,7 +55,7 @@ function home(){
   [['ALL','Все'],['A2','A2'],['B1','B1']].forEach(([v,name])=>{
     const c=v==='ALL'?all.length:all.filter(s=>lvl(s)===v).length;
     const b=h('button',null,tab===v?'main':'',()=>{tab=v;home()},tabs);
-    if(v!=='ALL'){const im=h('img',null,'',null,b);im.src='lvl-'+v.toLowerCase()+'-v2.png';im.alt=name;im.style.cssText='height:84px;width:auto;margin-bottom:2px'}
+    {const im=h('img',null,'',null,b);im.src=v==='ALL'?'ico-all-v1.png':'lvl-'+v.toLowerCase()+'-v2.png';im.alt=name;im.style.cssText='height:84px;width:auto;margin-bottom:2px'}
     b.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;min-width:84px';
     b.append(v==='ALL'?name+' ('+c+')':'('+c+')');b.setAttribute('aria-label',name+' ('+c+')');
   });
