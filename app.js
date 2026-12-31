@@ -53,9 +53,9 @@ function home(){
   [['ALL','Все'],['A2','A2'],['B1','B1']].forEach(([v,name])=>{
     const c=v==='ALL'?all.length:all.filter(s=>lvl(s)===v).length;
     const b=h('button',null,tab===v?'main':'',()=>{tab=v;home()},tabs);
-    if(v!=='ALL'){const im=h('img',null,'',null,b);im.src='lvl-'+v.toLowerCase()+'.png';im.alt='';im.width=im.height=28;im.style.cssText='margin-bottom:3px'}
+    if(v!=='ALL'){const im=h('img',null,'',null,b);im.src='lvl-'+v.toLowerCase()+'-v2.png';im.alt=name;im.style.cssText='height:84px;width:auto;margin-bottom:2px'}
     b.style.cssText='display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;min-width:84px';
-    b.append(name+' ('+c+')');
+    b.append(v==='ALL'?name+' ('+c+')':'('+c+')');b.setAttribute('aria-label',name+' ('+c+')');
   });
   const sets=tab==='ALL'?all:all.filter(s=>lvl(s)===tab);
   if(all.length&&!sets.length)h('p','В этом разделе пока нет наборов.');
